@@ -43,4 +43,28 @@ def connected(graph, a, b):
     #             visitados.append(v)
     #             fila.append(v)
     # return False
-    raise NotImplementedError("Implemente a função connected usando apenas listas.")
+# Verificação básica
+    if a not in graph or b not in graph:
+        return False  # ou raise ValueError("Vértice inexistente.")
+
+    # BFS usando listas
+    fila = [a]
+    visitados = [a]
+
+    while fila:
+        u = fila.pop(0)
+
+        if u == b:
+            return True
+
+        for v in graph.get(u, []):
+            if v not in visitados:
+                visitados.append(v)
+                fila.append(v)
+
+    return False
+
+# -----------------------------------------------------------
+# Trabalho realizado com apoio de IA generativa (ChatGPT).
+# As soluções foram estudadas, compreendidas e ajustadas por mim.
+# -----------------------------------------------------------

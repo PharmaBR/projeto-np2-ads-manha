@@ -81,3 +81,8 @@ class App(tk.Tk):
 
 if __name__ == "__main__":
     App().mainloop()
+
+# -----------------------------------------------------------
+# Trabalho realizado com apoio de IA generativa (ChatGPT).
+# As soluções foram estudadas, compreendidas e ajustadas por mim.
+# -----------------------------------------------------------
