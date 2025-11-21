@@ -1,4 +1,4 @@
-
+#
 # graph_logic.py — você edita APENAS este arquivo nesta atividade.
 # Dica: use apenas LISTAS para a fila/estrutura de dados (nada de deque).
 # Você pode fazer BFS com:
@@ -43,4 +43,28 @@ def connected(graph, a, b):
     #             visitados.append(v)
     #             fila.append(v)
     # return False
+
+    # Verifica se ambos os vértices existem no grafo
+    if a not in graph or b not in graph:
+        return False
+
+    # BFS usando listas
+    fila = [a]          # Vértices a explorar
+    visitados = [a]     # Vértices já visitados
+
+    while fila:
+        u = fila.pop(0)     # Remove o primeiro elemento da fila
+        if u == b:
+            return True
+
+        # Percorre vizinhos de u
+        for v in graph.get(u, []):
+            if v not in visitados:
+                visitados.append(v)
+                fila.append(v)
+
+    # Caso a busca termine sem encontrar b
+    return False
+
     raise NotImplementedError("Implemente a função connected usando apenas listas.")
+
