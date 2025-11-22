@@ -28,19 +28,27 @@ def connected(graph, a, b):
       - Se 'a' ou 'b' não existirem como vértices, você pode retornar False OU levantar ValueError.
       - Pode normalizar maiúsculas/minúsculas, desde que seja consistente.
     """
-    # TODO: implemente aqui usando APENAS listas.
-    # Exemplo (BFS com lista), em pseudocódigo:
-    # if a not in graph or b not in graph:
-    #     return False
-    # fila = [a]
-    # visitados = [a]
-    # while fila:
-    #     u = fila.pop(0)
-    #     if u == b:
-    #         return True
-    #     for v in graph.get(u, []):
-    #         if v not in visitados:
-    #             visitados.append(v)
-    #             fila.append(v)
-    # return False
-    raise NotImplementedError("Implemente a função connected usando apenas listas.")
+    # Implementação BFS usando apenas listas (fila e lista de visitados).
+    if graph is None:
+      raise ValueError("Grafo é None.")
+
+    # Se vértices não estão no dicionário, retornamos False (conforme especificação opcional).
+    if a not in graph or b not in graph:
+      return False
+
+    if a == b:
+      return True
+
+    fila = [a]
+    visitados = [a]
+
+    while fila:
+      u = fila.pop(0)
+      if u == b:
+        return True
+      for v in graph.get(u, []):
+        if v not in visitados:
+          visitados.append(v)
+          fila.append(v)
+
+    return False
