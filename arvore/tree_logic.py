@@ -23,10 +23,35 @@ def navigate_tree(node, answers):
     Se alguma resposta for inválida, levante ValueError com mensagem clara.
     >>> # Exemplo (não-executável aqui): navigate_tree(root, ["sim", "não"]) -> "É um pardal/pássaro diurno"
     """
-    # TODO: implemente aqui. Sugestão:
-    # - Enquanto o nó atual não for folha:
-    #     - Se não houver mais respostas, levante ValueError("Faltam respostas para concluir a decisão.")
-    #     - Pegue a próxima resposta, normalize para minúsculas, trate 'nao' como 'não'.
-    #     - Se "sim": vá para node.yes; se "não": vá para node.no; senão levante ValueError("Resposta inválida: ...")
-    # - Ao chegar numa folha, retorne node.question (a decisão final).
-    raise NotImplementedError("Implemente a função navigate_tree.")
+    if node is None:
+        raise ValueError("Árvore vazia.")
+
+    if answers is None:
+        answers = []
+
+    idx = 0
+    while not is_leaf(node):
+        if idx >= len(answers):
+            raise ValueError("Faltam respostas para concluir a decisão.")
+
+        resp_original = answers[idx]
+        idx += 1
+
+        if not isinstance(resp_original, str):
+            raise ValueError(f"Resposta inválida (não é string): {resp_original!r}")
+
+        resp = resp_original.strip().lower()
+        if resp == 'nao':
+            resp = 'não'
+
+        if resp == 'sim':
+            node = node.yes
+        elif resp == 'não':
+            node = node.no
+        else:
+            raise ValueError(f"Resposta inválida: '{resp_original}' (esperado 'sim' ou 'não').")
+
+        if node is None:
+            raise ValueError("Árvore incompleta: filho ausente para a resposta fornecida.")
+
+    return node.question

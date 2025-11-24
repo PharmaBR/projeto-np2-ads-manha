@@ -30,7 +30,13 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Grafo de Contatos — Introdução")
-        self.geometry("760x560")
+        # Tamanho desejado e centraliza a janela na tela
+        desired_w, desired_h = 760, 560
+        sw = self.winfo_screenwidth()
+        sh = self.winfo_screenheight()
+        x = (sw - desired_w) // 2
+        y = (sh - desired_h) // 2
+        self.geometry(f"{desired_w}x{desired_h}+{x}+{y}")
 
         top = tk.Frame(self); top.pack(fill="x", padx=10, pady=10)
         tk.Label(top, text="Pessoa A:").grid(row=0, column=0, sticky="e", padx=4)
@@ -42,7 +48,26 @@ class App(tk.Tk):
         self.canvas = tk.Canvas(self, bg="white")
         self.canvas.pack(fill="both", expand=True, padx=10, pady=10)
 
-        self.draw_graph(GRAPH)
+        # Redesenha quando o canvas mudar de tamanho
+        self.canvas.bind("<Configure>", lambda e: self.draw_graph(GRAPH))
+
+        # Agendamos o desenho inicial após o mainloop começar e garantimos
+        # que a janela seja levantada para evitar ficar fora da tela/atrás.
+        self.after(50, self._init_draw)
+
+    def _init_draw(self):
+        self.update_idletasks()
+        try:
+            self.draw_graph(GRAPH)
+        finally:
+            # Traz a janela para frente brevemente
+            try:
+                self.lift()
+                self.attributes('-topmost', True)
+                self.after(150, lambda: self.attributes('-topmost', False))
+                self.focus_force()
+            except Exception:
+                pass
 
     def on_check(self):
         a = self.a_entry.get().strip()
